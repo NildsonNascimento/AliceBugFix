@@ -1,106 +1,108 @@
 # Alice: Madness Returns – Bug Fixer
 
-Programa **portátil** em Java que corrige os bugs mais conhecidos da versão PC (Steam) de **Alice: Madness Returns**: guarda-chuva que não abre, Hysteria que não ativa com Enter, controles que perdem comandos, atraso do mouse, FPS travado e resolução.
+**English** | [Português](README.pt-BR.md)
 
-Feito por **Nildo**.
+A **portable** Java tool that fixes the best-known bugs of the PC (Steam) version of **Alice: Madness Returns**: the umbrella that won't open, Hysteria that won't trigger with Enter, controls that lose their commands, mouse lag, locked FPS and resolution.
 
-> Não é um trainer e não mexe na memória do jogo: o programa só edita os arquivos de configuração e faz backup de tudo antes.
+Made by **Nildo**.
 
-![Aba Bug fixes](docs/images/bug_fixes.png)
+> This is not a trainer and it doesn't touch the game's memory: it only edits the configuration files, and it backs everything up first.
+
+![Bug fixes tab](docs/images/bug_fixes.png)
 
 ---
 
-## Funcionalidades
+## Features
 
-### Aba "Bug fixes"
-| Correção | O que faz |
+### "Bug fixes" tab
+| Fix | What it does |
 |---|---|
-| **Guarda-chuva (Block)** | O modelo `Key_Block` do jogo vem sem `true / OnRelease false`, então o guarda-chuva nunca abre depois que o jogo reconstrói os controles. O programa corrige o comando. |
-| **Controles** | Restaura os comandos completos de ataque, pulo, interagir, mira, Vorpal Blade, Teapot Cannon e menu (ESC) em `[Engine.KeyCommands]`. |
-| **Hysteria** | Em muitos PCs o **Enter** nunca chega ao jogo durante a gameplay. O programa move a Hysteria para outra tecla (padrão **V**) em todos os lugares onde ela é definida: `AliceInput.ini`, `AliceControlLayout.ini`, `DefaultInput.ini`, `DefaultControlLayout.ini` e o perfil. Ela passa a usar o espaço "Switch target (right)" dos controles. Opcional: a tecla do guarda-chuva também ativa a Hysteria quando ela está pronta. |
-| **Menu / Interagir** | Se ESC (menu) ou C (interagir / Gato de Cheshire) ficaram sem tecla no perfil, são reatribuídos. |
+| **Umbrella (Block)** | The game's `Key_Block` template is missing `true / OnRelease false`, so the umbrella never opens once the game rebuilds the controls. The tool fixes the command. |
+| **Controls** | Restores the full attack, jump, interact, aim, Vorpal Blade, Teapot Cannon and menu (ESC) commands in `[Engine.KeyCommands]`. |
+| **Hysteria** | On many PCs **Enter** never reaches the game during gameplay. The tool moves Hysteria to another key (**V** by default) everywhere it is defined: `AliceInput.ini`, `AliceControlLayout.ini`, `DefaultInput.ini`, `DefaultControlLayout.ini` and the profile. It uses the "Switch target (right)" slot of the controls. Optional: the umbrella key also triggers Hysteria when it is ready. |
+| **Menu / Interact** | If ESC (menu) or C (interact / Cheshire Cat) lost their key in the profile, they are reassigned. |
 
-### Aba "Controls / Key bindings"
-- Mostra as 33 ações do jogo com tecla primária e secundária para cada perfil.
-- **Game defaults** volta às teclas padrão (com a Hysteria no V).
-- Clique numa célula e aperte a tecla, o botão do mouse ou a roda.
-- Teclas repetidas ficam destacadas.
-- **Apply to this profile** ou **Apply to all profiles** gravam no `GameConfig_PC.CFG`.
+### "Controls / Key bindings" tab
+- Shows all 33 game actions with primary and secondary keys for each profile.
+- **Game defaults** restores the default keys (with Hysteria on V).
+- Click a cell and press the key, mouse button or wheel.
+- Duplicate keys are highlighted.
+- **Apply to this profile** or **Apply to all profiles** saves to `GameConfig_PC.CFG`.
 
-![Aba Controls / Key bindings](docs/images/controls.png)
+![Controls / Key bindings tab](docs/images/controls.png)
 
-### Aba "Cursor · FPS · Resolution"
-- **Cursor / Mouse:** desliga a suavização do mouse (o atraso da câmera), iguala a velocidade dos eixos X e Y e ajusta a sensibilidade.
-- **Frame rate:** limite de 30 a 360 FPS ou sem limite, desliga o VSync do jogo e remove um frame de atraso de renderização (`OneFrameThreadLag`).
-- **Resolution:** resolução e tela cheia/janela, gravadas no `AliceEngine.ini` e em todos os perfis.
+### "Cursor · FPS · Resolution" tab
+- **Cursor / Mouse:** turns off mouse smoothing (the camera delay), makes the X and Y axes the same speed and sets the sensitivity.
+- **Frame rate:** 30 to 360 FPS limit or uncapped, turns off the game's VSync and removes one frame of render lag (`OneFrameThreadLag`).
+- **Resolution:** resolution and fullscreen/windowed, saved to `AliceEngine.ini` and to every profile.
 
-![Aba Cursor · FPS · Resolution](docs/images/cursor_fps_resolution.png)
+![Cursor · FPS · Resolution tab](docs/images/cursor_fps_resolution.png)
 
-### Segurança
-- Backup automático dos arquivos originais em `Documentos\My Games\Alice Madness Returns\AliceGame\_AliceBugFixBackup`.
-- O botão **Restore originals** desfaz tudo.
-- Opção de travar os `.ini` como somente leitura, para o jogo não desfazer as correções.
-- O programa avisa se o jogo estiver aberto. Feche o jogo antes de aplicar.
-
----
-
-## Como usar
-
-1. Baixe o `AliceBugFix_Portable.zip` na aba **Releases** e extraia.
-2. Feche o jogo.
-3. Abra o `AliceBugFix.exe`.
-4. Escolha as correções e clique em **Apply fixes** (ou use as outras abas).
-5. Abra o jogo e carregue o seu perfil.
-
-**Sobre a Hysteria:** ela só ativa com a Alice quase morta, quando aparece o ícone da Hysteria e toca um som. O texto do ícone sempre diz "Enter" porque é fixo na interface do jogo; use a tecla que você escolheu.
+### Safety
+- Automatic backup of the original files in `Documents\My Games\Alice Madness Returns\AliceGame\_AliceBugFixBackup`.
+- **Restore originals** undoes everything.
+- Option to lock the `.ini` files as read-only so the game can't undo the fixes.
+- The tool warns you if the game is running. Close the game before applying.
 
 ---
 
-## Arquivos que o programa edita
+## How to use
 
-| Arquivo | Local |
+1. Download `AliceBugFix_Portable.zip` from **Releases** and extract it.
+2. Close the game.
+3. Run `AliceBugFix.exe`.
+4. Choose the fixes and click **Apply fixes** (or use the other tabs).
+5. Start the game and load your profile.
+
+**About Hysteria:** it only triggers when Alice is near death, when the Hysteria icon appears and a sound plays. The icon always says "Enter" because that text is fixed in the game's interface; press the key you chose.
+
+---
+
+## Files the tool edits
+
+| File | Location |
 |---|---|
-| `AliceInput.ini`, `AliceEngine.ini`, `AliceControlLayout.ini` | `Documentos\My Games\Alice Madness Returns\AliceGame\Config` |
-| `GameConfig_PC.CFG` (um por perfil) | `Documentos\My Games\Alice Madness Returns\AliceGame\CheckPoint\<perfil>` |
-| `DefaultInput.ini`, `DefaultControlLayout.ini` | `...\steamapps\common\Alice Madness Returns\AliceGame\Config` (encontrada pela Steam; a data original do arquivo é mantida) |
+| `AliceInput.ini`, `AliceEngine.ini`, `AliceControlLayout.ini` | `Documents\My Games\Alice Madness Returns\AliceGame\Config` |
+| `GameConfig_PC.CFG` (one per profile) | `Documents\My Games\Alice Madness Returns\AliceGame\CheckPoint\<profile>` |
+| `DefaultInput.ini`, `DefaultControlLayout.ini` | `...\steamapps\common\Alice Madness Returns\AliceGame\Config` (found through Steam; the file's original date is kept) |
 
 ---
 
-## Compilar
+## Building
 
-Requisito: **JDK 21**. Os scripts usam o caminho `C:\Program Files\Java\jdk-21.0.12.1\bin`; ajuste a linha `set "JDK=..."` se o seu for outro.
+Requires **JDK 21**. The scripts use `C:\Program Files\Java\jdk-21.0.12.1\bin`; change the `set "JDK=..."` line if yours is different.
 
-| Script | Resultado |
+| Script | Result |
 |---|---|
-| `build.bat` | Gera `AliceBugFix.jar` |
-| `run.bat` | Abre o `.jar` |
+| `build.bat` | Builds `AliceBugFix.jar` |
+| `run.bat` | Runs the `.jar` |
 
-A versão `.exe` portátil (com Java embutido) fica só na aba **Releases**.
+The portable `.exe` (with Java included) is only available in **Releases**.
 
 ---
 
-## Estrutura do projeto
+## Project structure
 
 ```
 AliceBugFix/
-├─ docs/images/                  capturas de tela do README
+├─ docs/images/                  README screenshots
 ├─ src/nildo/alicefix/
-│  ├─ App.java                   janela principal e aba "Bug fixes"
-│  ├─ ControlsPanel.java         editor de teclas
-│  ├─ KeyCapture.java            captura de tecla / mouse
-│  ├─ DisplayPanel.java          aba Cursor · FPS · Resolution
-│  ├─ Fixes.java                 todas as correções, backup e restore
-│  ├─ IniFile.java               editor de .ini que preserva o arquivo original
-│  ├─ ProfileConfig.java         leitura/escrita do GameConfig_PC.CFG
-│  ├─ UBuf.java                  leitura/escrita binária (strings do Unreal Engine 3)
-│  ├─ Glyphs.java                ícones desenhados em Java2D
-│  └─ res/icon_*.png             ícones da janela
+│  ├─ App.java                   main window and "Bug fixes" tab
+│  ├─ ControlsPanel.java         key binding editor
+│  ├─ KeyCapture.java            key / mouse capture
+│  ├─ DisplayPanel.java          Cursor · FPS · Resolution tab
+│  ├─ Fixes.java                 all fixes, backup and restore
+│  ├─ IniFile.java               .ini editor that preserves the original file
+│  ├─ ProfileConfig.java         reads/writes GameConfig_PC.CFG
+│  ├─ UBuf.java                  binary reader/writer (Unreal Engine 3 strings)
+│  ├─ Glyphs.java                icons drawn with Java2D
+│  └─ res/icon_*.png             window icons
 ├─ build.bat · run.bat
-└─ README.md
+└─ README.md · README.pt-BR.md
 ```
 
 ---
 
-## Aviso
+## Disclaimer
 
-Projeto de fã, sem ligação com a EA ou a Spicy Horse. Use por sua conta e risco; o backup automático permite voltar ao estado original a qualquer momento.
+Fan project, not affiliated with EA or Spicy Horse. Use at your own risk; the automatic backup lets you go back to the original state at any time.
