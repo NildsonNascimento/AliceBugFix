@@ -38,6 +38,9 @@ Feito por **Nildo**.
 
 ![Aba Cursor · FPS · Resolution](docs/images/cursor_fps_resolution.png)
 
+> [!WARNING]
+> **Capítulo 5 – canhão de pinball da Dollhouse:** com o frame rate acima de 60 FPS você pode ficar preso no canhão de pinball. Coloque o limite em **60 FPS** na aba "Cursor · FPS · Resolution" antes desse trecho e aumente de novo depois.
+
 ### Segurança
 - Backup automático dos arquivos originais em `Documentos\My Games\Alice Madness Returns\AliceGame\_AliceBugFixBackup`.
 - O botão **Restore originals** desfaz tudo.

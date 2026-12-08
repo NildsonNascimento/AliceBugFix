@@ -38,6 +38,9 @@ Made by **Nildo**.
 
 ![Cursor · FPS · Resolution tab](docs/images/cursor_fps_resolution.png)
 
+> [!WARNING]
+> **Chapter 5 – Dollhouse pinball cannon:** with the frame rate above 60 FPS you can get stuck at the pinball cannon. Set the limit to **60 FPS** in the "Cursor · FPS · Resolution" tab before this section, then raise it again afterwards.
+
 ### Safety
 - Automatic backup of the original files in `Documents\My Games\Alice Madness Returns\AliceGame\_AliceBugFixBackup`.
 - **Restore originals** undoes everything.
